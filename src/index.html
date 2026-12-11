@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b32">
+  <title>QuoteFlow | Ajánlatkalkulátor</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header><span class="brand">Q<span> / </span>QuoteFlow</span><span class="tag">DEVOPS DEMÓ</span></header>
+  <section class="intro"><p class="eyebrow">ÉRTÉKESÍTÉS / AJÁNLATOK</p><h1>Ajánlatkalkulátor</h1><p>Számítsd ki egy rendelés bruttó végösszegét, a kedvezménnyel és a szállítással együtt.</p></section>
+  <div class="layout">
+    <section class="panel"><h2>Rendelési adatok</h2><form id="quote-form">
+      <label>Mennyiség (db)<input id="quantity" type="number" min="1" max="10000" step="1" required value="5"></label>
+      <label>Bruttó egységár (Ft)<input id="unitPrice" type="number" min="0" max="10000000" step="1" required value="12000"></label>
+      <label>Kedvezmény (%)<input id="discount" type="number" min="0" max="100" step="1" required value="10"></label>
+      <label>Szállítás (Ft)<input id="shipping" type="number" min="0" max="10000000" step="1" required value="1990"></label>
+      <button type="submit">Ajánlat kiszámítása</button><button type="button" class="secondary" id="reset">Alapértékek visszaállítása</button>
+      <p id="error" role="alert"></p>
+    </form></section>
+    <section class="panel result" aria-live="polite"><p class="eyebrow">AJÁNLAT ÖSSZESÍTÉSE</p><h2>Fizetendő végösszeg</h2><output id="total">—</output>
+      <dl><div><dt>Áruérték</dt><dd id="subtotal">—</dd></div><div><dt>Kedvezmény</dt><dd id="savings">—</dd></div><div><dt>Szállítás</dt><dd id="shipping-result">—</dd></div></dl>
+      <p class="note">A kedvezmény az áruértéket csökkenti, a szállítást nem. Az értékek bruttó forintösszegek.</p>
+    </section>
+  </div>
+  <footer><span>QuoteFlow · Oktatási sandbox · Az adatok nem kerülnek szerverre.</span><span id="version">Verzió betöltése…</span></footer>
+</main>
+</body></html>
